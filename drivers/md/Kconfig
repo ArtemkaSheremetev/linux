@@ -406,6 +406,13 @@ config DM_ZERO
 	  A target that discards writes, and returns all zeroes for
 	  reads.  Useful in some recovery situations.
 
+config DM_RACEWARN
+	tristate "Race warning target"
+	depends on BLK_DEV_DM
+	help
+	  A device-mapper target that warns about race conditions when
+	  read and write requests overlaping sectors intervals.
+
 config DM_MULTIPATH
 	tristate "Multipath target"
 	depends on BLK_DEV_DM
